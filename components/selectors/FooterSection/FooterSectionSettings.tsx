@@ -47,10 +47,7 @@ export const FooterSectionSettings = () => {
 
   return (
     <div>
-      <ToolbarSection
-        title="Layout"
-        props={['maxWidth', 'gap']}
-      >
+      <ToolbarSection title="Layout" props={['maxWidth', 'gap']}>
         <Label>Max Width</Label>
         <UnitInput
           value={props.maxWidth || '1200px'}

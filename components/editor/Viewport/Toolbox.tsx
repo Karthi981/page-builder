@@ -560,11 +560,23 @@ export const Toolbox = () => {
                 <Element is={HeroSection} canvas>
                   <Heading level="h1" text="Welcome to Our Platform" />
                   <Text text="Create stunning pages with our drag-and-drop builder. No coding required." />
-                  <Element is={Container} canvas flexDirection="row" gap="12px" padding={{ top: '20px', right: '0px', bottom: '0px', left: '0px' }} background={{ r: 255, g: 255, b: 255, a: 0 }}>
+                  <Element
+                    is={Container}
+                    canvas
+                    flexDirection="row"
+                    gap="12px"
+                    padding={{
+                      top: '20px',
+                      right: '0px',
+                      bottom: '0px',
+                      left: '0px',
+                    }}
+                    background={{ r: 255, g: 255, b: 255, a: 0 }}
+                  >
                     <Button text="Get Started" />
                     <Button text="Learn More" buttonStyle="outline" />
                   </Element>
-                </Element>
+                </Element>,
               );
             }}
           >
@@ -619,10 +631,14 @@ export const Toolbox = () => {
               create(
                 ref,
                 <Element is={CTASection} canvas>
-                  <Heading level="h2" text="Ready to Get Started?" fontSize="32px" />
+                  <Heading
+                    level="h2"
+                    text="Ready to Get Started?"
+                    fontSize="32px"
+                  />
                   <Text text="Join thousands of satisfied customers and transform your workflow today." />
                   <Button text="Start Free Trial" />
-                </Element>
+                </Element>,
               );
             }}
           >
@@ -660,24 +676,63 @@ export const Toolbox = () => {
               create(
                 ref,
                 <Element is={FooterSection} canvas>
-                  <Element is={Container} canvas flexDirection="column" gap="8px" padding={{ top: '0px', right: '0px', bottom: '0px', left: '0px' }} background={{ r: 255, g: 255, b: 255, a: 0 }} width="200px">
+                  <Element
+                    is={Container}
+                    canvas
+                    flexDirection="column"
+                    gap="8px"
+                    padding={{
+                      top: '0px',
+                      right: '0px',
+                      bottom: '0px',
+                      left: '0px',
+                    }}
+                    background={{ r: 255, g: 255, b: 255, a: 0 }}
+                    width="200px"
+                  >
                     <Heading level="h4" text="Company" fontSize="16px" />
                     <Text text="About Us" fontSize="14" />
                     <Text text="Careers" fontSize="14" />
                     <Text text="Contact" fontSize="14" />
                   </Element>
-                  <Element is={Container} canvas flexDirection="column" gap="8px" padding={{ top: '0px', right: '0px', bottom: '0px', left: '0px' }} background={{ r: 255, g: 255, b: 255, a: 0 }} width="200px">
+                  <Element
+                    is={Container}
+                    canvas
+                    flexDirection="column"
+                    gap="8px"
+                    padding={{
+                      top: '0px',
+                      right: '0px',
+                      bottom: '0px',
+                      left: '0px',
+                    }}
+                    background={{ r: 255, g: 255, b: 255, a: 0 }}
+                    width="200px"
+                  >
                     <Heading level="h4" text="Resources" fontSize="16px" />
                     <Text text="Documentation" fontSize="14" />
                     <Text text="Blog" fontSize="14" />
                     <Text text="Support" fontSize="14" />
                   </Element>
-                  <Element is={Container} canvas flexDirection="column" gap="8px" padding={{ top: '0px', right: '0px', bottom: '0px', left: '0px' }} background={{ r: 255, g: 255, b: 255, a: 0 }} width="200px">
+                  <Element
+                    is={Container}
+                    canvas
+                    flexDirection="column"
+                    gap="8px"
+                    padding={{
+                      top: '0px',
+                      right: '0px',
+                      bottom: '0px',
+                      left: '0px',
+                    }}
+                    background={{ r: 255, g: 255, b: 255, a: 0 }}
+                    width="200px"
+                  >
                     <Heading level="h4" text="Legal" fontSize="16px" />
                     <Text text="Privacy Policy" fontSize="14" />
                     <Text text="Terms of Service" fontSize="14" />
                   </Element>
-                </Element>
+                </Element>,
               );
             }}
           >

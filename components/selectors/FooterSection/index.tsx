@@ -89,7 +89,12 @@ const FooterWrapper = styled.footer<StyledFooterProps>`
   ${(props) => props.$customCSS || ''}
 `;
 
-const FooterContainer = styled.div<{ $maxWidth: string; $gap: string; $isEmpty: boolean; $isEditing: boolean }>`
+const FooterContainer = styled.div<{
+  $maxWidth: string;
+  $gap: string;
+  $isEmpty: boolean;
+  $isEditing: boolean;
+}>`
   max-width: ${(props) => props.$maxWidth};
   margin: 0 auto;
   display: flex;
@@ -97,7 +102,10 @@ const FooterContainer = styled.div<{ $maxWidth: string; $gap: string; $isEmpty: 
   gap: ${(props) => props.$gap};
   min-height: 100px;
 
-  ${(props) => props.$isEmpty && props.$isEditing && `
+  ${(props) =>
+    props.$isEmpty &&
+    props.$isEditing &&
+    `
     border: 2px dashed #d1d5db;
     border-radius: 8px;
     background: rgba(16, 185, 129, 0.05);
@@ -187,7 +195,7 @@ export const FooterSection = (props: Partial<FooterSectionProps>) => {
       id={advanced.anchorId || undefined}
     >
       {enabled && <FooterLabel>Footer Section</FooterLabel>}
-      <FooterContainer 
+      <FooterContainer
         $maxWidth={maxWidth}
         $gap={gap}
         $isEmpty={!hasChildren}
