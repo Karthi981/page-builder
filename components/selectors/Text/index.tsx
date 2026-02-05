@@ -1,0 +1,75 @@
+import { useNode, useEditor } from '@craftjs/core';
+import React from 'react';
+import ContentEditable from 'react-contenteditable';
+
+import { TextSettings } from './TextSettings';
+
+export type TextProps = {
+  fontSize: string;
+  textAlign: string;
+  fontWeight: string;
+  color: Record<'r' | 'g' | 'b' | 'a', string>;
+  shadow: number;
+  text: string;
+  margin: [string, string, string, string];
+  tagName: string;
+};
+
+export const Text = ({
+  fontSize,
+  textAlign,
+  fontWeight,
+  color,
+  shadow,
+  text,
+  margin,
+  tagName,
+}: Partial<TextProps>) => {
+  const {
+    connectors: { connect },
+    setProp,
+  } = useNode();
+  const { enabled } = useEditor((state) => ({
+    enabled: state.options.enabled,
+  }));
+  return (
+    <ContentEditable
+      innerRef={connect}
+      html={text || ''}
+      disabled={!enabled}
+      onChange={(e) => {
+        setProp((prop) => (prop.text = e.target.value), 500);
+      }}
+      tagName={tagName || 'h2'}
+      style={{
+        width: '100%',
+        margin:
+          margin && Array.isArray(margin)
+            ? `${margin[0]}px ${margin[1]}px ${margin[2]}px ${margin[3]}px`
+            : '0',
+        color: color ? `rgba(${Object.values(color)})` : 'inherit',
+        fontSize: `${fontSize}px`,
+        textShadow: `0px 0px 2px rgba(0,0,0,${(shadow || 0) / 100})`,
+        fontWeight,
+        textAlign,
+      }}
+    />
+  );
+};
+
+Text.craft = {
+  displayName: 'Text',
+  props: {
+    fontSize: '15',
+    textAlign: 'left',
+    fontWeight: '500',
+    color: { r: 92, g: 90, b: 90, a: 1 },
+    margin: [0, 0, 0, 0],
+    shadow: 0,
+    text: 'Text',
+    tagName: 'h2',
+  },
+  related: {
+    toolbar: TextSettings,
+  },
+};

@@ -1,65 +1,198 @@
-import Image from "next/image";
+'use client';
+
+import { Editor, Element, Frame } from '@craftjs/core';
+import { createTheme, ThemeProvider } from '@mui/material';
+import React, { useState } from 'react';
+
+import { RenderNode, Viewport } from '../components/editor';
+import { STORAGE_KEY } from '../components/editor/storage';
+import {
+  Button,
+  Container,
+  CTASection,
+  FeatureGrid,
+  FooterSection,
+  HeroSection,
+  PageHeader,
+  PricingTable,
+  RichText,
+  Text,
+} from '../components/selectors';
+import { Custom1, OnlyButtons } from '../components/selectors/Custom1';
+import { Custom2, Custom2VideoDrop } from '../components/selectors/Custom2';
+import { Custom3, Custom3BtnDrop } from '../components/selectors/Custom3';
+import { Video } from '../components/selectors/Video';
+import { Flexbox, Column, GridLayout, GridCell } from '../components/selectors/Grid';
+import { Section } from '../components/selectors/Section';
+import { Heading } from '../components/selectors/Heading';
+import { List } from '../components/selectors/List';
+import { Form } from '../components/selectors/Form';
+import { Table } from '../components/selectors/Table';
+import { Toggle } from '../components/selectors/Toggle';
+import { Tabs } from '../components/selectors/Tabs';
+import { FAQ } from '../components/selectors/FAQ';
+import { Accordion } from '../components/selectors/Accordion';
+import { Stats } from '../components/selectors/Stats';
+import { Testimonials } from '../components/selectors/Testimonials';
+import { Contact } from '../components/selectors/Contact';
+
+const theme = createTheme({
+  typography: {
+    fontFamily: [
+      'acumin-pro',
+      'Roboto',
+      '"Helvetica Neue"',
+      'Arial',
+      'sans-serif',
+    ].join(','),
+  },
+});
 
 export default function Home() {
+  const [initialData] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return window.localStorage.getItem(STORAGE_KEY);
+  });
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <ThemeProvider theme={theme}>
+      <div className="h-screen">
+        <Editor
+          resolver={{
+            Container,
+            Text,
+            Custom1,
+            Custom2,
+            Custom2VideoDrop,
+            Custom3,
+            Custom3BtnDrop,
+            OnlyButtons,
+            Button,
+            Video,
+            PageHeader,
+            HeroSection,
+            FeatureGrid,
+            PricingTable,
+            CTASection,
+            FooterSection,
+            RichText,
+            Flexbox,
+            Grid: Flexbox, // Backward compatibility alias
+            Column,
+            GridLayout,
+            GridCell,
+            Section,
+            Heading,
+            List,
+            Form,
+            Table,
+            Toggle,
+            Tabs,
+            FAQ,
+            Accordion,
+            Stats,
+            Testimonials,
+            Contact,
+          }}
+          enabled={false}
+          onRender={RenderNode}
+        >
+          <Viewport>
+            <Frame
+              key={initialData ? 'loaded' : 'default'}
+              data={initialData || undefined}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+              <Element
+                canvas
+                is={Container}
+                width="100%"
+                height="auto"
+                background={{ r: 248, g: 250, b: 252, a: 1 }}
+                padding={['48', '48', '48', '48']}
+                custom={{ displayName: 'App' }}
+              >
+                <Element
+                  canvas
+                  is={Container}
+                  flexDirection="column"
+                  width="100%"
+                  height="auto"
+                  padding={['0', '0', '0', '0']}
+                  margin={['0', '0', '32', '0']}
+                  custom={{ displayName: 'HeaderBlock' }}
+                >
+                  <PageHeader />
+                </Element>
+
+                <Element
+                  canvas
+                  is={Container}
+                  flexDirection="column"
+                  width="100%"
+                  height="auto"
+                  padding={['0', '0', '0', '0']}
+                  margin={['0', '0', '32', '0']}
+                  custom={{ displayName: 'HeroBlock' }}
+                >
+                  <HeroSection />
+                </Element>
+
+                <Element
+                  canvas
+                  is={Container}
+                  flexDirection="column"
+                  width="100%"
+                  height="auto"
+                  padding={['0', '0', '0', '0']}
+                  margin={['0', '0', '32', '0']}
+                  custom={{ displayName: 'FeatureBlock' }}
+                >
+                  <FeatureGrid />
+                </Element>
+
+                <Element
+                  canvas
+                  is={Container}
+                  flexDirection="column"
+                  width="100%"
+                  height="auto"
+                  padding={['0', '0', '0', '0']}
+                  margin={['0', '0', '32', '0']}
+                  custom={{ displayName: 'PricingBlock' }}
+                >
+                  <PricingTable />
+                </Element>
+
+                <Element
+                  canvas
+                  is={Container}
+                  flexDirection="column"
+                  width="100%"
+                  height="auto"
+                  padding={['0', '0', '0', '0']}
+                  margin={['0', '0', '32', '0']}
+                  custom={{ displayName: 'CTA' }}
+                >
+                  <CTASection />
+                </Element>
+
+                <Element
+                  canvas
+                  is={Container}
+                  flexDirection="column"
+                  width="100%"
+                  height="auto"
+                  padding={['0', '0', '0', '0']}
+                  margin={['0', '0', '0', '0']}
+                  custom={{ displayName: 'Footer' }}
+                >
+                  <FooterSection />
+                </Element>
+              </Element>
+            </Frame>
+          </Viewport>
+        </Editor>
+      </div>
+    </ThemeProvider>
   );
 }
