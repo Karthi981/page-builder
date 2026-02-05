@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { ContainerSettings } from './ContainerSettings';
+import { AdvancedSettings } from '../../editor/PropertyControls';
 
 import { Resizer } from '../Resizer';
 
@@ -14,28 +15,31 @@ export type ContainerProps = {
   flexDirection: string;
   alignItems: string;
   justifyContent: string;
+  gap: string;
   fillSpace: string;
   width: string;
   height: string;
-  padding: string[];
-  margin: string[];
-  marginTop: number;
-  marginLeft: number;
-  marginBottom: number;
-  marginRight: number;
+  minHeight: string;
+  maxWidth: string;
+  padding: { top: string; right: string; bottom: string; left: string };
+  margin: { top: string; right: string; bottom: string; left: string };
   shadow: number;
   children: React.ReactNode;
-  radius: number;
+  radius: string;
+  overflow: 'visible' | 'hidden' | 'scroll' | 'auto';
+  position: 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
   className?: string;
+  advanced?: AdvancedSettings;
 };
 
-const defaultProps = {
+const defaultProps: Partial<ContainerProps> = {
   flexDirection: 'column',
   alignItems: 'flex-start',
   justifyContent: 'flex-start',
+  gap: '0px',
   fillSpace: 'no',
-  padding: ['0', '0', '0', '0'],
-  margin: ['0', '0', '0', '0'],
+  padding: { top: '20px', right: '20px', bottom: '20px', left: '20px' },
+  margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' },
   background: { r: 255, g: 255, b: 255, a: 1 },
   color: { r: 0, g: 0, b: 0, a: 1 },
   backgroundImageUrl: '',
@@ -43,9 +47,20 @@ const defaultProps = {
   backgroundImagePosition: 'center',
   backgroundImageRepeat: 'no-repeat',
   shadow: 0,
-  radius: 0,
+  radius: '0px',
   width: '100%',
   height: 'auto',
+  minHeight: 'auto',
+  maxWidth: 'none',
+  overflow: 'visible',
+  position: 'relative',
+  advanced: {
+    opacity: 100,
+    zIndex: 0,
+    customClasses: '',
+    anchorId: '',
+    customCSS: '',
+  },
 };
 
 export const Container = (props: Partial<ContainerProps>) => {
@@ -57,6 +72,7 @@ export const Container = (props: Partial<ContainerProps>) => {
     flexDirection,
     alignItems,
     justifyContent,
+    gap,
     fillSpace,
     background,
     color,
@@ -68,17 +84,32 @@ export const Container = (props: Partial<ContainerProps>) => {
     margin,
     shadow,
     radius,
+    minHeight,
+    maxWidth,
+    overflow,
+    position,
     className,
     children,
+    advanced,
   } = props;
+
+  const paddingStyle = padding
+    ? `${padding.top} ${padding.right} ${padding.bottom} ${padding.left}`
+    : '20px';
+  const marginStyle = margin
+    ? `${margin.top} ${margin.right} ${margin.bottom} ${margin.left}`
+    : '0';
+
   return (
     <Resizer
       className={className}
       propKey={{ width: 'width', height: 'height' }}
       style={{
+        display: 'flex',
         justifyContent,
-        flexDirection,
+        flexDirection: flexDirection as React.CSSProperties['flexDirection'],
         alignItems,
+        gap: gap || '0px',
         backgroundColor: background
           ? `rgba(${Object.values(background)})`
           : 'transparent',
@@ -89,21 +120,22 @@ export const Container = (props: Partial<ContainerProps>) => {
         backgroundPosition: backgroundImagePosition || 'center',
         backgroundRepeat: backgroundImageRepeat || 'no-repeat',
         color: color ? `rgba(${Object.values(color)})` : 'inherit',
-        padding:
-          padding && Array.isArray(padding)
-            ? `${padding[0]}px ${padding[1]}px ${padding[2]}px ${padding[3]}px`
-            : '0',
-        margin:
-          margin && Array.isArray(margin)
-            ? `${margin[0]}px ${margin[1]}px ${margin[2]}px ${margin[3]}px`
-            : '0',
+        padding: paddingStyle,
+        margin: marginStyle,
         boxShadow:
           shadow === 0
             ? 'none'
             : `0px 3px 100px ${shadow}px rgba(0, 0, 0, 0.13)`,
-        borderRadius: `${radius}px`,
+        borderRadius: radius || '0px',
         flex: fillSpace === 'yes' ? 1 : 'unset',
+        minHeight: minHeight || 'auto',
+        maxWidth: maxWidth || 'none',
+        overflow: overflow || 'visible',
+        position: position || 'relative',
+        opacity: (advanced?.opacity ?? 100) / 100,
+        zIndex: advanced?.zIndex ?? 'auto',
       }}
+      id={advanced?.anchorId || undefined}
     >
       {children}
     </Resizer>

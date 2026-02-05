@@ -1,4 +1,5 @@
 export { SpacingControl } from './SpacingControl';
+export type { SpacingValue } from './SpacingControl';
 export { AlignmentControl } from './AlignmentControl';
 export { ShadowControl } from './ShadowControl';
 export { BoxModelControl } from './BoxModelControl';
@@ -8,3 +9,8 @@ export { BackgroundControl } from './BackgroundControl';
 export { ResponsiveToggle, ResponsiveLabel } from './ResponsiveToggle';
 export { HoverStateControl, HoverAwareProp, useHoverState } from './HoverStateControl';
 export { ItemListControl } from './ItemListControl';
+export { UnitInput } from './UnitInput';
+export type { UnitType } from './UnitInput';
+export { OpacityControl } from './OpacityControl';
+export { AdvancedSection } from './AdvancedSection';
+export type { AdvancedSettings } from './AdvancedSection';

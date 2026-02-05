@@ -1,84 +1,348 @@
-import React from 'react';
+'use client';
 
+import React, { useState } from 'react';
+import { useNode } from '@craftjs/core';
+import styled from 'styled-components';
 import { ToolbarItem, ToolbarSection } from '../../editor';
+import { ToolbarRadio } from '../../editor/Toolbar/ToolbarRadio';
+import {
+  UnitInput,
+  SpacingControl,
+  AdvancedSection,
+  AdvancedSettings,
+  SpacingValue,
+} from '../../editor/PropertyControls';
+
+const Row = styled.div`
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+`;
+
+const Column = styled.div`
+  flex: 1;
+`;
+
+const Label = styled.label`
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 6px;
+`;
+
+const Input = styled.input`
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fafafa;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+  }
+`;
+
+const Select = styled.select`
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+  }
+`;
+
+const TabContainer = styled.div`
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  background: #f3f4f6;
+  border-radius: 8px;
+`;
+
+const Tab = styled.button<{ $active: boolean }>`
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: ${(props) => (props.$active ? 'white' : 'transparent')};
+  color: ${(props) => (props.$active ? '#1f2937' : '#6b7280')};
+  box-shadow: ${(props) =>
+    props.$active ? '0 1px 3px rgba(0,0,0,0.1)' : 'none'};
+
+  &:hover {
+    color: #1f2937;
+  }
+`;
 
 export const CTASectionSettings = () => {
+  const {
+    actions: { setProp },
+    props,
+  } = useNode((node) => ({
+    props: node.data.props,
+  }));
+
+  const [bgTab, setBgTab] = useState(props.backgroundType || 'solid');
+
+  const handleAdvancedChange = (value: AdvancedSettings) => {
+    setProp((p: Record<string, unknown>) => {
+      p.advanced = value;
+    });
+  };
+
   return (
-    <>
-      <ToolbarSection title="Content" props={['title', 'copy', 'buttonText']}>
-        <ToolbarItem full propKey="title" type="text" label="Title" />
-        <ToolbarItem full propKey="copy" type="text" label="Copy" />
-        <ToolbarItem full propKey="buttonText" type="text" label="Button" />
+    <div>
+      <ToolbarSection title="Layout" props={['layout', 'gap', 'maxWidth']}>
+        <ToolbarItem propKey="layout" type="radio" label="Layout Style">
+          <ToolbarRadio value="horizontal" label="Horizontal" />
+          <ToolbarRadio value="centered" label="Centered" />
+          <ToolbarRadio value="split" label="Split" />
+        </ToolbarItem>
+        <Row style={{ marginTop: 12 }}>
+          <Column>
+            <Label>Gap</Label>
+            <UnitInput
+              value={props.gap || '24px'}
+              onChange={(value) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.gap = value;
+                })
+              }
+              units={['px', 'em', 'rem']}
+            />
+          </Column>
+          <Column>
+            <Label>Max Width</Label>
+            <UnitInput
+              value={props.maxWidth || '800px'}
+              onChange={(value) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.maxWidth = value;
+                })
+              }
+              units={['px', '%']}
+            />
+          </Column>
+        </Row>
+        <div style={{ marginTop: 12 }}>
+          <Label>Min Height</Label>
+          <UnitInput
+            value={props.minHeight || 'auto'}
+            onChange={(value) =>
+              setProp((p: Record<string, unknown>) => {
+                p.minHeight = value;
+              })
+            }
+            units={['px', 'vh']}
+            allowAuto={true}
+          />
+        </div>
       </ToolbarSection>
 
       <ToolbarSection
-        title="Style"
-        props={['background', 'borderColor', 'padding', 'radius', 'shadow']}
-      >
-        <ToolbarItem full propKey="background" type="bg" label="Background" />
-        <ToolbarItem full propKey="borderColor" type="color" label="Border" />
-        <ToolbarItem full propKey="padding" type="slider" label="Padding" />
-        <ToolbarItem full propKey="radius" type="slider" label="Radius" />
-        <ToolbarItem full propKey="shadow" type="slider" label="Shadow" />
-      </ToolbarSection>
-
-      <ToolbarSection
-        title="Background image"
+        title="Background"
         props={[
-          'backgroundImageUrl',
-          'backgroundImageSize',
-          'backgroundImagePosition',
-          'backgroundImageRepeat',
+          'backgroundType',
+          'background',
+          'gradientStart',
+          'gradientEnd',
+          'gradientAngle',
         ]}
       >
-        <ToolbarItem
-          full
-          propKey="backgroundImageUrl"
-          type="text"
-          label="Image URL"
-        />
-        <ToolbarItem propKey="backgroundImageSize" type="select" label="Size">
-          <option value="cover">cover</option>
-          <option value="contain">contain</option>
-          <option value="auto">auto</option>
-        </ToolbarItem>
-        <ToolbarItem
-          propKey="backgroundImagePosition"
-          type="select"
-          label="Position"
-        >
-          <option value="center">center</option>
-          <option value="top">top</option>
-          <option value="right">right</option>
-          <option value="bottom">bottom</option>
-          <option value="left">left</option>
-        </ToolbarItem>
-        <ToolbarItem
-          propKey="backgroundImageRepeat"
-          type="select"
-          label="Repeat"
-        >
-          <option value="no-repeat">no-repeat</option>
-          <option value="repeat">repeat</option>
-          <option value="repeat-x">repeat-x</option>
-          <option value="repeat-y">repeat-y</option>
-        </ToolbarItem>
+        <TabContainer>
+          <Tab
+            $active={bgTab === 'solid'}
+            onClick={() => {
+              setBgTab('solid');
+              setProp((p: Record<string, unknown>) => {
+                p.backgroundType = 'solid';
+              });
+            }}
+          >
+            Solid
+          </Tab>
+          <Tab
+            $active={bgTab === 'gradient'}
+            onClick={() => {
+              setBgTab('gradient');
+              setProp((p: Record<string, unknown>) => {
+                p.backgroundType = 'gradient';
+              });
+            }}
+          >
+            Gradient
+          </Tab>
+        </TabContainer>
+
+        {bgTab === 'solid' && (
+          <ToolbarItem
+            full
+            propKey="background"
+            type="bg"
+            label="Background Color"
+          />
+        )}
+
+        {bgTab === 'gradient' && (
+          <>
+            <ToolbarItem
+              full
+              propKey="gradientStart"
+              type="color"
+              label="Start Color"
+            />
+            <ToolbarItem
+              full
+              propKey="gradientEnd"
+              type="color"
+              label="End Color"
+            />
+            <Label style={{ marginTop: 12 }}>Angle</Label>
+            <Input
+              type="number"
+              value={props.gradientAngle || 135}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.gradientAngle = parseInt(e.target.value);
+                })
+              }
+              min={0}
+              max={360}
+            />
+          </>
+        )}
       </ToolbarSection>
 
       <ToolbarSection
-        title="Text"
-        props={['titleColor', 'copyColor', 'buttonBg', 'buttonTextColor']}
+        title="Border & Shadow"
+        props={['borderRadius', 'borderWidth', 'borderColor', 'shadow']}
       >
-        <ToolbarItem full propKey="titleColor" type="color" label="Title" />
-        <ToolbarItem full propKey="copyColor" type="color" label="Copy" />
-        <ToolbarItem full propKey="buttonBg" type="bg" label="Button bg" />
-        <ToolbarItem
-          full
-          propKey="buttonTextColor"
-          type="color"
-          label="Button text"
+        <Row>
+          <Column>
+            <Label>Border Radius</Label>
+            <UnitInput
+              value={props.borderRadius || '16px'}
+              onChange={(value) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.borderRadius = value;
+                })
+              }
+              units={['px', '%']}
+            />
+          </Column>
+          <Column>
+            <Label>Border Width</Label>
+            <UnitInput
+              value={props.borderWidth || '1px'}
+              onChange={(value) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.borderWidth = value;
+                })
+              }
+              units={['px']}
+            />
+          </Column>
+        </Row>
+        <div style={{ marginTop: 12 }}>
+          <ToolbarItem
+            full
+            propKey="borderColor"
+            type="color"
+            label="Border Color"
+          />
+        </div>
+        <div style={{ marginTop: 12 }}>
+          <Label>Shadow</Label>
+          <Select
+            value={props.shadow || 'md'}
+            onChange={(e) =>
+              setProp((p: Record<string, unknown>) => {
+                p.shadow = e.target.value;
+              })
+            }
+          >
+            <option value="none">None</option>
+            <option value="sm">Small</option>
+            <option value="md">Medium</option>
+            <option value="lg">Large</option>
+            <option value="xl">Extra Large</option>
+          </Select>
+        </div>
+      </ToolbarSection>
+
+      <ToolbarSection title="Padding" props={['padding']}>
+        <SpacingControl
+          value={
+            props.padding || {
+              top: '48px',
+              right: '32px',
+              bottom: '48px',
+              left: '32px',
+            }
+          }
+          onChange={(value: SpacingValue) =>
+            setProp((p: Record<string, unknown>) => {
+              p.padding = value;
+            })
+          }
+          label="Padding"
+          showPreview={true}
+          previewType="padding"
         />
       </ToolbarSection>
-    </>
+
+      <ToolbarSection title="Margin" props={['margin']}>
+        <SpacingControl
+          value={
+            props.margin || {
+              top: '0px',
+              right: '0px',
+              bottom: '0px',
+              left: '0px',
+            }
+          }
+          onChange={(value: SpacingValue) =>
+            setProp((p: Record<string, unknown>) => {
+              p.margin = value;
+            })
+          }
+          label="Margin"
+          showPreview={true}
+          previewType="margin"
+        />
+      </ToolbarSection>
+
+      <AdvancedSection
+        value={
+          props.advanced || {
+            opacity: 100,
+            zIndex: 0,
+            customClasses: '',
+            anchorId: '',
+            customCSS: '',
+          }
+        }
+        onChange={handleAdvancedChange}
+      />
+    </div>
   );
 };

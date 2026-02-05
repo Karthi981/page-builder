@@ -1,190 +1,218 @@
-import { UserComponent, useEditor, useNode } from '@craftjs/core';
-import React from 'react';
-import ContentEditable from 'react-contenteditable';
+'use client';
 
+import React from 'react';
+import { useNode, useEditor } from '@craftjs/core';
+import styled from 'styled-components';
 import { FooterSectionSettings } from './FooterSectionSettings';
 
-export type FooterSectionProps = {
-  brand: string;
-  tagline: string;
-  linkOne: string;
-  linkTwo: string;
-  linkThree: string;
-  note: string;
-  background: Record<'r' | 'g' | 'b' | 'a', number>;
-  borderColor: Record<'r' | 'g' | 'b' | 'a', number>;
-  padding: number;
-  headingColor: Record<'r' | 'g' | 'b' | 'a', number>;
-  textColor: Record<'r' | 'g' | 'b' | 'a', number>;
-  linkColor: Record<'r' | 'g' | 'b' | 'a', number>;
-  noteColor: Record<'r' | 'g' | 'b' | 'a', number>;
-};
+interface ColorValue {
+  r: number;
+  g: number;
+  b: number;
+  a: number;
+}
+
+interface SpacingValue {
+  top: string;
+  right: string;
+  bottom: string;
+  left: string;
+}
+
+export interface FooterSectionProps {
+  background: ColorValue;
+  padding: SpacingValue;
+  margin: SpacingValue;
+  maxWidth: string;
+  borderTopWidth: string;
+  borderTopColor: ColorValue;
+  gap: string;
+  children?: React.ReactNode;
+  advanced: {
+    customCSS?: string;
+    zIndex?: number;
+    opacity?: number;
+    customClasses?: string;
+    anchorId?: string;
+  };
+}
+
+const toRgba = (color: ColorValue) =>
+  `rgba(${color.r}, ${color.g}, ${color.b}, ${color.a})`;
+
+interface StyledFooterProps {
+  $background: ColorValue;
+  $padding: SpacingValue;
+  $margin: SpacingValue;
+  $maxWidth: string;
+  $borderTopWidth: string;
+  $borderTopColor: ColorValue;
+  $gap: string;
+  $opacity?: number;
+  $zIndex?: number;
+  $customCSS?: string;
+}
+
+const FooterLabel = styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #10b981;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 0 0 4px 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+  z-index: 10;
+`;
+
+const FooterWrapper = styled.footer<StyledFooterProps>`
+  position: relative;
+  width: 100%;
+  background: ${(props) => toRgba(props.$background)};
+  padding: ${(props) =>
+    `${props.$padding.top} ${props.$padding.right} ${props.$padding.bottom} ${props.$padding.left}`};
+  margin: ${(props) =>
+    `${props.$margin.top} ${props.$margin.right} ${props.$margin.bottom} ${props.$margin.left}`};
+  border-top: ${(props) => props.$borderTopWidth} solid
+    ${(props) => toRgba(props.$borderTopColor)};
+  opacity: ${(props) => (props.$opacity ?? 100) / 100};
+  z-index: ${(props) => props.$zIndex ?? 'auto'};
+
+  &:hover > ${FooterLabel} {
+    opacity: 1;
+  }
+
+  ${(props) => props.$customCSS || ''}
+`;
+
+const FooterContainer = styled.div<{ $maxWidth: string; $gap: string; $isEmpty: boolean; $isEditing: boolean }>`
+  max-width: ${(props) => props.$maxWidth};
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: ${(props) => props.$gap};
+  min-height: 100px;
+
+  ${(props) => props.$isEmpty && props.$isEditing && `
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.05);
+  `}
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+`;
+
+const EmptyPlaceholder = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  color: #9ca3af;
+  font-size: 14px;
+  text-align: center;
+  flex: 1;
+  min-height: 100px;
+  width: 100%;
+
+  span {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #d1d5db;
+  }
+`;
 
 const defaultProps: FooterSectionProps = {
-  brand: 'Aspect Studio',
-  tagline: 'Launch-ready landing systems for fast-moving teams.',
-  linkOne: 'Docs',
-  linkTwo: 'Changelog',
-  linkThree: 'Support',
-  note: 'Built with Craft.js — structured, reusable, and themeable.',
   background: { r: 249, g: 250, b: 251, a: 1 },
-  borderColor: { r: 229, g: 231, b: 235, a: 1 },
-  padding: 28,
-  headingColor: { r: 17, g: 24, b: 39, a: 1 },
-  textColor: { r: 75, g: 85, b: 99, a: 1 },
-  linkColor: { r: 17, g: 24, b: 39, a: 1 },
-  noteColor: { r: 107, g: 114, b: 128, a: 1 },
+  padding: { top: '48px', right: '24px', bottom: '48px', left: '24px' },
+  margin: { top: '0px', right: '0px', bottom: '0px', left: '0px' },
+  maxWidth: '1200px',
+  borderTopWidth: '1px',
+  borderTopColor: { r: 229, g: 231, b: 235, a: 1 },
+  gap: '32px',
+  advanced: {
+    opacity: 100,
+    zIndex: 0,
+    customClasses: '',
+    anchorId: '',
+    customCSS: '',
+  },
 };
 
-export const FooterSection: UserComponent<Partial<FooterSectionProps>> = (
-  props,
-) => {
+export const FooterSection = (props: Partial<FooterSectionProps>) => {
   const {
-    connectors: { connect },
-    setProp,
+    connectors: { connect, drag },
   } = useNode();
+
   const { enabled } = useEditor((state) => ({
     enabled: state.options.enabled,
   }));
 
-  const { brand, tagline, linkOne, linkTwo, linkThree, note } = {
-    ...defaultProps,
-    ...props,
-  };
-
   const {
     background,
-    borderColor,
     padding,
-    headingColor,
-    textColor,
-    linkColor,
-    noteColor,
-  } = {
-    ...defaultProps,
-    ...props,
-  };
+    margin,
+    maxWidth,
+    borderTopWidth,
+    borderTopColor,
+    gap,
+    children,
+    advanced,
+  } = { ...defaultProps, ...props };
 
-  const rgba = (c?: Record<'r' | 'g' | 'b' | 'a', number>) =>
-    c ? `rgba(${Object.values(c)})` : undefined;
+  const hasChildren = React.Children.count(children) > 0;
 
   return (
-    <footer
-      className="w-full"
+    <FooterWrapper
       ref={(ref) => {
-        if (ref) connect(ref);
+        if (ref) connect(drag(ref));
       }}
-      style={{
-        borderTop: `1px solid ${rgba(borderColor) || '#e5e7eb'}`,
-        padding: `${padding}px 4px`,
-        backgroundColor: rgba(background) || '#f9fafb',
-      }}
+      $background={background}
+      $padding={padding}
+      $margin={margin}
+      $maxWidth={maxWidth}
+      $borderTopWidth={borderTopWidth}
+      $borderTopColor={borderTopColor}
+      $gap={gap}
+      $opacity={advanced.opacity}
+      $zIndex={advanced.zIndex}
+      $customCSS={advanced.customCSS}
+      className={advanced.customClasses}
+      id={advanced.anchorId || undefined}
     >
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '20px',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-        }}
+      {enabled && <FooterLabel>Footer Section</FooterLabel>}
+      <FooterContainer 
+        $maxWidth={maxWidth}
+        $gap={gap}
+        $isEmpty={!hasChildren}
+        $isEditing={enabled}
       >
-        <div style={{ maxWidth: '440px' }}>
-          <ContentEditable
-            html={brand}
-            disabled={!enabled}
-            tagName="h4"
-            onChange={(e) => {
-              setProp((prop: Record<string, any>) => {
-                prop.brand = e.target.value;
-              }, 300);
-            }}
-            style={{
-              margin: '0 0 6px',
-              fontSize: '18px',
-              color: rgba(headingColor) || '#111827',
-            }}
-          />
-          <ContentEditable
-            html={tagline}
-            disabled={!enabled}
-            tagName="p"
-            onChange={(e) => {
-              setProp((prop: Record<string, any>) => {
-                prop.tagline = e.target.value;
-              }, 300);
-            }}
-            style={{
-              margin: 0,
-              color: rgba(textColor) || '#4b5563',
-              fontSize: '14px',
-              lineHeight: 1.6,
-            }}
-          />
-        </div>
-        <div
-          style={{
-            display: 'flex',
-            gap: '18px',
-            color: rgba(linkColor) || '#111827',
-            fontWeight: 600,
-            fontSize: '14px',
-          }}
-        >
-          <ContentEditable
-            html={linkOne}
-            disabled={!enabled}
-            tagName="span"
-            onChange={(e) => {
-              setProp((prop: Record<string, any>) => {
-                prop.linkOne = e.target.value;
-              }, 300);
-            }}
-          />
-          <ContentEditable
-            html={linkTwo}
-            disabled={!enabled}
-            tagName="span"
-            onChange={(e) => {
-              setProp((prop: Record<string, any>) => {
-                prop.linkTwo = e.target.value;
-              }, 300);
-            }}
-          />
-          <ContentEditable
-            html={linkThree}
-            disabled={!enabled}
-            tagName="span"
-            onChange={(e) => {
-              setProp((prop: Record<string, any>) => {
-                prop.linkThree = e.target.value;
-              }, 300);
-            }}
-          />
-        </div>
-      </div>
-      <ContentEditable
-        html={note}
-        disabled={!enabled}
-        tagName="p"
-        onChange={(e) => {
-          setProp((prop: Record<string, any>) => {
-            prop.note = e.target.value;
-          }, 300);
-        }}
-        style={{
-          margin: '18px 0 0',
-          color: rgba(noteColor) || '#6b7280',
-          fontSize: '13px',
-        }}
-      />
-    </footer>
+        {hasChildren ? (
+          children
+        ) : enabled ? (
+          <EmptyPlaceholder>
+            + Drop elements here
+            <span>Add containers, text, links, social icons...</span>
+          </EmptyPlaceholder>
+        ) : null}
+      </FooterContainer>
+    </FooterWrapper>
   );
 };
 
 FooterSection.craft = {
-  displayName: 'Footer',
+  displayName: 'Footer Section',
   props: defaultProps,
+  rules: {
+    canDrag: () => true,
+    canMoveIn: () => true,
+  },
   related: {
     toolbar: FooterSectionSettings,
   },

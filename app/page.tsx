@@ -11,8 +11,6 @@ import {
   Container,
   CTASection,
   FeatureGrid,
-  FooterSection,
-  HeroSection,
   PageHeader,
   PricingTable,
   RichText,
@@ -40,6 +38,8 @@ import { Accordion } from '../components/selectors/Accordion';
 import { Stats } from '../components/selectors/Stats';
 import { Testimonials } from '../components/selectors/Testimonials';
 import { Contact } from '../components/selectors/Contact';
+import { HeroSection } from '@/components/selectors/HeroSection';
+import { FooterSection } from '@/components/selectors/FooterSection';
 
 const theme = createTheme({
   typography: {
@@ -58,6 +58,20 @@ export default function Home() {
     if (typeof window === 'undefined') return null;
     return window.localStorage.getItem(STORAGE_KEY);
   });
+
+  const [isClient, setIsClient] = useState(false);
+
+  React.useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) {
+    return (
+      <div className="h-screen flex items-center justify-center">
+        <div>Loading editor...</div>
+      </div>
+    );
+  }
 
   return (
     <ThemeProvider theme={theme}>
@@ -113,7 +127,12 @@ export default function Home() {
                 width="100%"
                 height="auto"
                 background={{ r: 248, g: 250, b: 252, a: 1 }}
-                padding={['48', '48', '48', '48']}
+                padding={{
+                  top: '48px',
+                  right: '48px',
+                  bottom: '48px',
+                  left: '48px',
+                }}
                 custom={{ displayName: 'App' }}
               >
                 <Element
@@ -122,8 +141,18 @@ export default function Home() {
                   flexDirection="column"
                   width="100%"
                   height="auto"
-                  padding={['0', '0', '0', '0']}
-                  margin={['0', '0', '32', '0']}
+                  padding={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '0px',
+                    left: '0px',
+                  }}
+                  margin={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '32px',
+                    left: '0px',
+                  }}
                   custom={{ displayName: 'HeaderBlock' }}
                 >
                   <PageHeader />
@@ -135,8 +164,18 @@ export default function Home() {
                   flexDirection="column"
                   width="100%"
                   height="auto"
-                  padding={['0', '0', '0', '0']}
-                  margin={['0', '0', '32', '0']}
+                  padding={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '0px',
+                    left: '0px',
+                  }}
+                  margin={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '32px',
+                    left: '0px',
+                  }}
                   custom={{ displayName: 'HeroBlock' }}
                 >
                   <HeroSection />
@@ -148,8 +187,18 @@ export default function Home() {
                   flexDirection="column"
                   width="100%"
                   height="auto"
-                  padding={['0', '0', '0', '0']}
-                  margin={['0', '0', '32', '0']}
+                  padding={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '0px',
+                    left: '0px',
+                  }}
+                  margin={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '32px',
+                    left: '0px',
+                  }}
                   custom={{ displayName: 'FeatureBlock' }}
                 >
                   <FeatureGrid />
@@ -161,8 +210,18 @@ export default function Home() {
                   flexDirection="column"
                   width="100%"
                   height="auto"
-                  padding={['0', '0', '0', '0']}
-                  margin={['0', '0', '32', '0']}
+                  padding={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '0px',
+                    left: '0px',
+                  }}
+                  margin={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '32px',
+                    left: '0px',
+                  }}
                   custom={{ displayName: 'PricingBlock' }}
                 >
                   <PricingTable />
@@ -174,8 +233,18 @@ export default function Home() {
                   flexDirection="column"
                   width="100%"
                   height="auto"
-                  padding={['0', '0', '0', '0']}
-                  margin={['0', '0', '32', '0']}
+                  padding={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '0px',
+                    left: '0px',
+                  }}
+                  margin={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '32px',
+                    left: '0px',
+                  }}
                   custom={{ displayName: 'CTA' }}
                 >
                   <CTASection />
@@ -187,8 +256,18 @@ export default function Home() {
                   flexDirection="column"
                   width="100%"
                   height="auto"
-                  padding={['0', '0', '0', '0']}
-                  margin={['0', '0', '0', '0']}
+                  padding={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '0px',
+                    left: '0px',
+                  }}
+                  margin={{
+                    top: '0px',
+                    right: '0px',
+                    bottom: '0px',
+                    left: '0px',
+                  }}
                   custom={{ displayName: 'Footer' }}
                 >
                   <FooterSection />

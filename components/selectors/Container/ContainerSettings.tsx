@@ -1,176 +1,369 @@
 import React from 'react';
+import { useNode } from '@craftjs/core';
+import styled from 'styled-components';
 
 import { ToolbarSection, ToolbarItem } from '../../editor';
 import { ToolbarRadio } from '../../editor/Toolbar/ToolbarRadio';
+import {
+  SpacingControl,
+  SpacingValue,
+  UnitInput,
+  AdvancedSection,
+  AdvancedSettings,
+} from '../../editor/PropertyControls';
+
+const Row = styled.div`
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+`;
+
+const Column = styled.div`
+  flex: 1;
+`;
+
+const Label = styled.label`
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 6px;
+`;
+
+const Select = styled.select`
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+  }
+`;
+
+const Input = styled.input`
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #fafafa;
+  transition: all 0.2s;
+
+  &:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: white;
+  }
+`;
 
 export const ContainerSettings = () => {
+  const {
+    actions: { setProp },
+    props,
+  } = useNode((node) => ({
+    props: node.data.props,
+  }));
+
+  const handlePaddingChange = (value: SpacingValue) => {
+    setProp((p: Record<string, unknown>) => {
+      p.padding = value;
+    });
+  };
+
+  const handleMarginChange = (value: SpacingValue) => {
+    setProp((p: Record<string, unknown>) => {
+      p.margin = value;
+    });
+  };
+
+  const handleAdvancedChange = (value: AdvancedSettings) => {
+    setProp((p: Record<string, unknown>) => {
+      p.advanced = value;
+    });
+  };
+
   return (
     <React.Fragment>
       <ToolbarSection
         title="Dimensions"
-        props={['width', 'height']}
-        summary={({ width, height }: Record<string, unknown>) => {
-          return `${width || 0} x ${height || 0}`;
-        }}
+        props={['width', 'height', 'minHeight', 'maxWidth']}
       >
-        <ToolbarItem propKey="width" type="text" label="Width" />
-        <ToolbarItem propKey="height" type="text" label="Height" />
+        <Row>
+          <Column>
+            <Label>Width</Label>
+            <Input
+              type="text"
+              value={props.width || '100%'}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.width = e.target.value;
+                })
+              }
+              placeholder="100%"
+            />
+          </Column>
+          <Column>
+            <Label>Height</Label>
+            <Input
+              type="text"
+              value={props.height || 'auto'}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.height = e.target.value;
+                })
+              }
+              placeholder="auto"
+            />
+          </Column>
+        </Row>
+        <Row style={{ marginTop: 12 }}>
+          <Column>
+            <Label>Min Height</Label>
+            <Input
+              type="text"
+              value={props.minHeight || 'auto'}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.minHeight = e.target.value;
+                })
+              }
+              placeholder="auto"
+            />
+          </Column>
+          <Column>
+            <Label>Max Width</Label>
+            <Input
+              type="text"
+              value={props.maxWidth || 'none'}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.maxWidth = e.target.value;
+                })
+              }
+              placeholder="none"
+            />
+          </Column>
+        </Row>
       </ToolbarSection>
-      <ToolbarSection
-        title="Colors"
-        props={['background', 'color']}
-        summary={({ background, color }: Record<string, unknown>) => {
-          const bgValue = background as Record<string, number> | undefined;
-          const colorValue = color as Record<string, number> | undefined;
-          return (
-            <div className="flex flex-row-reverse">
-              <div
-                style={{
-                  background:
-                    (bgValue && `rgba(${Object.values(bgValue)})`) ||
-                    'transparent',
-                }}
-                className="shadow-md flex-end w-6 h-6 text-center flex items-center rounded-full bg-black"
-              >
-                <p
-                  style={{
-                    color: colorValue && `rgba(${Object.values(colorValue)})`,
-                  }}
-                  className="text-white w-full text-center"
-                >
-                  T
-                </p>
-              </div>
-            </div>
-          );
-        }}
-      >
-        <ToolbarItem
-          full={true}
-          propKey="background"
-          type="bg"
-          label="Background"
-        />
-        <ToolbarItem full={true} propKey="color" type="color" label="Text" />
+
+      <ToolbarSection title="Background" props={['background', 'color']}>
+        <ToolbarItem full propKey="background" type="bg" label="Background" />
+        <ToolbarItem full propKey="color" type="color" label="Text Color" />
       </ToolbarSection>
 
       <ToolbarSection
-        title="Background image"
+        title="Background Image"
         props={[
           'backgroundImageUrl',
           'backgroundImageSize',
           'backgroundImagePosition',
           'backgroundImageRepeat',
         ]}
-        summary={({ backgroundImageUrl }: Record<string, unknown>) => {
-          return backgroundImageUrl ? 'Image set' : 'None';
-        }}
       >
-        <ToolbarItem
-          full={true}
-          propKey="backgroundImageUrl"
+        <Label>Image URL</Label>
+        <Input
           type="text"
-          label="Image URL"
+          value={props.backgroundImageUrl || ''}
+          onChange={(e) =>
+            setProp((p: Record<string, unknown>) => {
+              p.backgroundImageUrl = e.target.value;
+            })
+          }
+          placeholder="https://..."
         />
-        <ToolbarItem propKey="backgroundImageSize" type="select" label="Size">
-          <option value="cover">cover</option>
-          <option value="contain">contain</option>
-          <option value="auto">auto</option>
-        </ToolbarItem>
-        <ToolbarItem
-          propKey="backgroundImagePosition"
-          type="select"
-          label="Position"
-        >
-          <option value="center">center</option>
-          <option value="top">top</option>
-          <option value="right">right</option>
-          <option value="bottom">bottom</option>
-          <option value="left">left</option>
-        </ToolbarItem>
-        <ToolbarItem
-          propKey="backgroundImageRepeat"
-          type="select"
-          label="Repeat"
-        >
-          <option value="no-repeat">no-repeat</option>
-          <option value="repeat">repeat</option>
-          <option value="repeat-x">repeat-x</option>
-          <option value="repeat-y">repeat-y</option>
-        </ToolbarItem>
+        <Row style={{ marginTop: 12 }}>
+          <Column>
+            <Label>Size</Label>
+            <Select
+              value={props.backgroundImageSize || 'cover'}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.backgroundImageSize = e.target.value;
+                })
+              }
+            >
+              <option value="cover">Cover</option>
+              <option value="contain">Contain</option>
+              <option value="auto">Auto</option>
+            </Select>
+          </Column>
+          <Column>
+            <Label>Position</Label>
+            <Select
+              value={props.backgroundImagePosition || 'center'}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.backgroundImagePosition = e.target.value;
+                })
+              }
+            >
+              <option value="center">Center</option>
+              <option value="top">Top</option>
+              <option value="bottom">Bottom</option>
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </Select>
+          </Column>
+        </Row>
       </ToolbarSection>
+
       <ToolbarSection
-        title="Margin"
-        props={['margin']}
-        summary={({ margin }: Record<string, unknown>) => {
-          const marginValue = margin as number[] | undefined;
-          return `${marginValue?.[0] || 0}px ${marginValue?.[1] || 0}px ${marginValue?.[2] || 0}px ${
-            marginValue?.[3] || 0
-          }px`;
-        }}
+        title="Layout"
+        props={['flexDirection', 'alignItems', 'justifyContent', 'gap']}
       >
-        <ToolbarItem propKey="margin" index={0} type="slider" label="Top" />
-        <ToolbarItem propKey="margin" index={1} type="slider" label="Right" />
-        <ToolbarItem propKey="margin" index={2} type="slider" label="Bottom" />
-        <ToolbarItem propKey="margin" index={3} type="slider" label="Left" />
-      </ToolbarSection>
-      <ToolbarSection
-        title="Padding"
-        props={['padding']}
-        summary={({ padding }: Record<string, unknown>) => {
-          const paddingValue = padding as number[] | undefined;
-          return `${paddingValue?.[0] || 0}px ${paddingValue?.[1] || 0}px ${
-            paddingValue?.[2] || 0
-          }px ${paddingValue?.[3] || 0}px`;
-        }}
-      >
-        <ToolbarItem propKey="padding" index={0} type="slider" label="Top" />
-        <ToolbarItem propKey="padding" index={1} type="slider" label="Right" />
-        <ToolbarItem propKey="padding" index={2} type="slider" label="Bottom" />
-        <ToolbarItem propKey="padding" index={3} type="slider" label="Left" />
-      </ToolbarSection>
-      <ToolbarSection title="Decoration" props={['radius', 'shadow']}>
-        <ToolbarItem
-          full={true}
-          propKey="radius"
-          type="slider"
-          label="Radius"
-        />
-        <ToolbarItem
-          full={true}
-          propKey="shadow"
-          type="slider"
-          label="Shadow"
-        />
-      </ToolbarSection>
-      <ToolbarSection title="Alignment">
-        <ToolbarItem
-          propKey="flexDirection"
-          type="radio"
-          label="Flex Direction"
-        >
+        <ToolbarItem propKey="flexDirection" type="radio" label="Direction">
           <ToolbarRadio value="row" label="Row" />
           <ToolbarRadio value="column" label="Column" />
         </ToolbarItem>
-        <ToolbarItem propKey="fillSpace" type="radio" label="Fill space">
+        <ToolbarItem propKey="alignItems" type="radio" label="Align Items">
+          <ToolbarRadio value="flex-start" label="Start" />
+          <ToolbarRadio value="center" label="Center" />
+          <ToolbarRadio value="flex-end" label="End" />
+          <ToolbarRadio value="stretch" label="Stretch" />
+        </ToolbarItem>
+        <ToolbarItem propKey="justifyContent" type="radio" label="Justify">
+          <ToolbarRadio value="flex-start" label="Start" />
+          <ToolbarRadio value="center" label="Center" />
+          <ToolbarRadio value="flex-end" label="End" />
+          <ToolbarRadio value="space-between" label="Between" />
+        </ToolbarItem>
+        <div style={{ marginTop: 12 }}>
+          <Label>Gap</Label>
+          <UnitInput
+            value={props.gap || '0px'}
+            onChange={(value) =>
+              setProp((p: Record<string, unknown>) => {
+                p.gap = value;
+              })
+            }
+            units={['px', 'em', 'rem', '%']}
+          />
+        </div>
+        <ToolbarItem propKey="fillSpace" type="radio" label="Fill Space">
           <ToolbarRadio value="yes" label="Yes" />
           <ToolbarRadio value="no" label="No" />
         </ToolbarItem>
-        <ToolbarItem propKey="alignItems" type="radio" label="Align Items">
-          <ToolbarRadio value="flex-start" label="Flex start" />
-          <ToolbarRadio value="center" label="Center" />
-          <ToolbarRadio value="flex-end" label="Flex end" />
-        </ToolbarItem>
-        <ToolbarItem
-          propKey="justifyContent"
-          type="radio"
-          label="Justify Content"
-        >
-          <ToolbarRadio value="flex-start" label="Flex start" />
-          <ToolbarRadio value="center" label="Center" />
-          <ToolbarRadio value="flex-end" label="Flex end" />
-        </ToolbarItem>
       </ToolbarSection>
+
+      <ToolbarSection title="Padding" props={['padding']}>
+        <SpacingControl
+          value={
+            props.padding || {
+              top: '20px',
+              right: '20px',
+              bottom: '20px',
+              left: '20px',
+            }
+          }
+          onChange={handlePaddingChange}
+          showPreview={true}
+          previewType="padding"
+        />
+      </ToolbarSection>
+
+      <ToolbarSection title="Margin" props={['margin']}>
+        <SpacingControl
+          value={
+            props.margin || {
+              top: '0px',
+              right: '0px',
+              bottom: '0px',
+              left: '0px',
+            }
+          }
+          onChange={handleMarginChange}
+          showPreview={true}
+          previewType="margin"
+        />
+      </ToolbarSection>
+
+      <ToolbarSection title="Border & Effects" props={['radius', 'shadow']}>
+        <Row>
+          <Column>
+            <Label>Border Radius</Label>
+            <UnitInput
+              value={props.radius || '0px'}
+              onChange={(value) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.radius = value;
+                })
+              }
+              units={['px', 'em', '%']}
+            />
+          </Column>
+          <Column>
+            <ToolbarItem
+              full
+              propKey="shadow"
+              type="slider"
+              label="Shadow"
+              sliderOptions={{ min: 0, max: 50, step: 1 }}
+            />
+          </Column>
+        </Row>
+      </ToolbarSection>
+
+      <ToolbarSection
+        title="Overflow & Position"
+        props={['overflow', 'position']}
+      >
+        <Row>
+          <Column>
+            <Label>Overflow</Label>
+            <Select
+              value={props.overflow || 'visible'}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.overflow = e.target.value;
+                })
+              }
+            >
+              <option value="visible">Visible</option>
+              <option value="hidden">Hidden</option>
+              <option value="scroll">Scroll</option>
+              <option value="auto">Auto</option>
+            </Select>
+          </Column>
+          <Column>
+            <Label>Position</Label>
+            <Select
+              value={props.position || 'relative'}
+              onChange={(e) =>
+                setProp((p: Record<string, unknown>) => {
+                  p.position = e.target.value;
+                })
+              }
+            >
+              <option value="static">Static</option>
+              <option value="relative">Relative</option>
+              <option value="absolute">Absolute</option>
+              <option value="fixed">Fixed</option>
+              <option value="sticky">Sticky</option>
+            </Select>
+          </Column>
+        </Row>
+      </ToolbarSection>
+
+      <AdvancedSection
+        value={
+          props.advanced || {
+            opacity: 100,
+            zIndex: 0,
+            customClasses: '',
+            anchorId: '',
+            customCSS: '',
+          }
+        }
+        onChange={handleAdvancedChange}
+      />
     </React.Fragment>
   );
 };
