@@ -28,7 +28,7 @@ const CanvasWrapper = styled.div<{
 const CanvasContainer = styled.div`
   position: relative;
   width: 100%;
-  
+
   /* Force all direct children to respect canvas width */
   & > * {
     max-width: 100% !important;

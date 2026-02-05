@@ -25,8 +25,9 @@ const Tab = styled.button<{ $active: boolean }>`
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: all 0.15s ease;
-  border-bottom: 2px solid ${({ $active }) => ($active ? '#3b82f6' : 'transparent')};
-  
+  border-bottom: 2px solid
+    ${({ $active }) => ($active ? '#3b82f6' : 'transparent')};
+
   &:hover {
     color: #3b82f6;
   }
@@ -39,7 +40,7 @@ const TabContent = styled.div`
 const ControlGroup = styled.div`
   padding: 16px;
   border-bottom: 1px solid #e5e7eb;
-  
+
   &:last-child {
     border-bottom: none;
   }
@@ -71,7 +72,7 @@ const WidthButton = styled.button<{ $active: boolean }>`
   background: ${({ $active }) => ($active ? '#eff6ff' : '#fff')};
   cursor: pointer;
   transition: all 0.15s ease;
-  
+
   &:hover {
     border-color: #3b82f6;
   }
@@ -84,7 +85,7 @@ const WidthPreview = styled.div<{ $type: 'full' | 'boxed' }>`
   border-radius: 4px;
   position: relative;
   background: #f3f4f6;
-  
+
   &::after {
     content: '';
     position: absolute;
@@ -131,7 +132,7 @@ const Input = styled.input`
   font-size: 12px;
   background: #fff;
   color: #374151;
-  
+
   &:focus {
     outline: none;
     border-color: #3b82f6;
@@ -149,7 +150,7 @@ const Select = styled.select`
   background: #fff;
   color: #374151;
   cursor: pointer;
-  
+
   &:focus {
     outline: none;
     border-color: #3b82f6;
@@ -157,7 +158,9 @@ const Select = styled.select`
 `;
 
 export const SectionSettings = () => {
-  const [activeTab, setActiveTab] = React.useState<'layout' | 'style' | 'advanced'>('layout');
+  const [activeTab, setActiveTab] = React.useState<
+    'layout' | 'style' | 'advanced'
+  >('layout');
 
   const {
     actions: { setProp },
@@ -177,13 +180,22 @@ export const SectionSettings = () => {
   return (
     <>
       <TabContainer>
-        <Tab $active={activeTab === 'layout'} onClick={() => setActiveTab('layout')}>
+        <Tab
+          $active={activeTab === 'layout'}
+          onClick={() => setActiveTab('layout')}
+        >
           Layout
         </Tab>
-        <Tab $active={activeTab === 'style'} onClick={() => setActiveTab('style')}>
+        <Tab
+          $active={activeTab === 'style'}
+          onClick={() => setActiveTab('style')}
+        >
           Style
         </Tab>
-        <Tab $active={activeTab === 'advanced'} onClick={() => setActiveTab('advanced')}>
+        <Tab
+          $active={activeTab === 'advanced'}
+          onClick={() => setActiveTab('advanced')}
+        >
           Advanced
         </Tab>
       </TabContainer>
@@ -196,27 +208,46 @@ export const SectionSettings = () => {
               <ContentWidthToggle>
                 <WidthButton
                   $active={contentWidth === 'full'}
-                  onClick={() => setProp((props: Record<string, unknown>) => (props.contentWidth = 'full'))}
+                  onClick={() =>
+                    setProp(
+                      (props: Record<string, unknown>) =>
+                        (props.contentWidth = 'full'),
+                    )
+                  }
                 >
                   <WidthPreview $type="full" />
-                  <WidthLabel $active={contentWidth === 'full'}>Full Width</WidthLabel>
+                  <WidthLabel $active={contentWidth === 'full'}>
+                    Full Width
+                  </WidthLabel>
                 </WidthButton>
                 <WidthButton
                   $active={contentWidth === 'boxed'}
-                  onClick={() => setProp((props: Record<string, unknown>) => (props.contentWidth = 'boxed'))}
+                  onClick={() =>
+                    setProp(
+                      (props: Record<string, unknown>) =>
+                        (props.contentWidth = 'boxed'),
+                    )
+                  }
                 >
                   <WidthPreview $type="boxed" />
-                  <WidthLabel $active={contentWidth === 'boxed'}>Boxed</WidthLabel>
+                  <WidthLabel $active={contentWidth === 'boxed'}>
+                    Boxed
+                  </WidthLabel>
                 </WidthButton>
               </ContentWidthToggle>
-              
+
               {contentWidth === 'boxed' && (
                 <InputGroup style={{ marginTop: 12 }}>
                   <Label>Max Width (px)</Label>
                   <Input
                     type="number"
                     value={boxedMaxWidth}
-                    onChange={(e) => setProp((props: Record<string, unknown>) => (props.boxedMaxWidth = parseInt(e.target.value)))}
+                    onChange={(e) =>
+                      setProp(
+                        (props: Record<string, unknown>) =>
+                          (props.boxedMaxWidth = parseInt(e.target.value)),
+                      )
+                    }
                   />
                 </InputGroup>
               )}
@@ -230,7 +261,12 @@ export const SectionSettings = () => {
                   <Input
                     type="number"
                     value={gap}
-                    onChange={(e) => setProp((props: Record<string, unknown>) => (props.gap = parseInt(e.target.value)))}
+                    onChange={(e) =>
+                      setProp(
+                        (props: Record<string, unknown>) =>
+                          (props.gap = parseInt(e.target.value)),
+                      )
+                    }
                   />
                 </InputGroup>
                 <InputGroup>
@@ -238,7 +274,12 @@ export const SectionSettings = () => {
                   <Input
                     type="number"
                     value={minHeight}
-                    onChange={(e) => setProp((props: Record<string, unknown>) => (props.minHeight = parseInt(e.target.value)))}
+                    onChange={(e) =>
+                      setProp(
+                        (props: Record<string, unknown>) =>
+                          (props.minHeight = parseInt(e.target.value)),
+                      )
+                    }
                   />
                 </InputGroup>
               </InputRow>
@@ -247,7 +288,12 @@ export const SectionSettings = () => {
                 <Label>Height</Label>
                 <Select
                   value={height}
-                  onChange={(e) => setProp((props: Record<string, unknown>) => (props.height = e.target.value))}
+                  onChange={(e) =>
+                    setProp(
+                      (props: Record<string, unknown>) =>
+                        (props.height = e.target.value),
+                    )
+                  }
                 >
                   <option value="auto">Auto</option>
                   <option value="100vh">Full Screen (100vh)</option>
@@ -291,11 +337,16 @@ export const SectionSettings = () => {
               <p style={{ fontSize: 11, color: '#6b7280', margin: 0 }}>
                 Configure how this section behaves on different devices.
               </p>
-              
+
               <InputGroup style={{ marginTop: 12 }}>
                 <Label>Tablet Column Structure</Label>
                 <Select
-                  onChange={(e) => setProp((props: Record<string, unknown>) => (props.tabletColumnStructure = e.target.value))}
+                  onChange={(e) =>
+                    setProp(
+                      (props: Record<string, unknown>) =>
+                        (props.tabletColumnStructure = e.target.value),
+                    )
+                  }
                 >
                   <option value="">Inherit from Desktop</option>
                   <option value="100">1 Column (Stack)</option>
@@ -307,7 +358,12 @@ export const SectionSettings = () => {
               <InputGroup style={{ marginTop: 12 }}>
                 <Label>Mobile Column Structure</Label>
                 <Select
-                  onChange={(e) => setProp((props: Record<string, unknown>) => (props.mobileColumnStructure = e.target.value))}
+                  onChange={(e) =>
+                    setProp(
+                      (props: Record<string, unknown>) =>
+                        (props.mobileColumnStructure = e.target.value),
+                    )
+                  }
                 >
                   <option value="">Inherit (Stack)</option>
                   <option value="100">1 Column (Stack)</option>

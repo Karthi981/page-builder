@@ -105,7 +105,8 @@ const PresetButton = styled.button<{ $active?: boolean }>`
   padding: 12px 8px;
   border: 1px solid ${({ $active }) => ($active ? '#ec4899' : '#e5e7eb')};
   border-radius: 8px;
-  background: ${({ $active }) => ($active ? 'rgba(236, 72, 153, 0.1)' : '#fff')};
+  background: ${({ $active }) =>
+    $active ? 'rgba(236, 72, 153, 0.1)' : '#fff'};
   cursor: pointer;
   transition: all 0.15s ease;
   gap: 4px;
@@ -179,7 +180,9 @@ const GRID_PRESETS = [
 ];
 
 export function GridLayoutSettings() {
-  const [activeTab, setActiveTab] = React.useState<'layout' | 'style'>('layout');
+  const [activeTab, setActiveTab] = React.useState<'layout' | 'style'>(
+    'layout',
+  );
 
   const {
     actions: { setProp },
@@ -206,7 +209,7 @@ export function GridLayoutSettings() {
   // Function to update visibility of all cells
   const updateCellVisibility = (newColumns: number, newRows: number) => {
     const newTotalCells = newColumns * newRows;
-    
+
     // Update visibility for all cells
     for (let i = 0; i < MAX_CELLS; i++) {
       const cellId = linkedNodes[`cell_${i}`];
@@ -243,10 +246,16 @@ export function GridLayoutSettings() {
   return (
     <>
       <TabContainer>
-        <Tab $active={activeTab === 'layout'} onClick={() => setActiveTab('layout')}>
+        <Tab
+          $active={activeTab === 'layout'}
+          onClick={() => setActiveTab('layout')}
+        >
           Layout
         </Tab>
-        <Tab $active={activeTab === 'style'} onClick={() => setActiveTab('style')}>
+        <Tab
+          $active={activeTab === 'style'}
+          onClick={() => setActiveTab('style')}
+        >
           Style
         </Tab>
       </TabContainer>
@@ -264,9 +273,11 @@ export function GridLayoutSettings() {
                     onClick={() => handlePresetClick(preset)}
                   >
                     <GridPreview $cols={preset.cols} $rows={preset.rows}>
-                      {Array.from({ length: preset.cols * preset.rows }).map((_, j) => (
-                        <PreviewCell key={j} />
-                      ))}
+                      {Array.from({ length: preset.cols * preset.rows }).map(
+                        (_, j) => (
+                          <PreviewCell key={j} />
+                        ),
+                      )}
                     </GridPreview>
                     <span>{preset.label}</span>
                   </PresetButton>
@@ -285,7 +296,10 @@ export function GridLayoutSettings() {
                     max={4}
                     value={columns}
                     onChange={(e) => {
-                      const newCols = Math.max(1, Math.min(4, parseInt(e.target.value) || 1));
+                      const newCols = Math.max(
+                        1,
+                        Math.min(4, parseInt(e.target.value) || 1),
+                      );
                       handleColumnsChange(newCols);
                     }}
                   />
@@ -298,7 +312,10 @@ export function GridLayoutSettings() {
                     max={4}
                     value={rows}
                     onChange={(e) => {
-                      const newRows = Math.max(1, Math.min(4, parseInt(e.target.value) || 1));
+                      const newRows = Math.max(
+                        1,
+                        Math.min(4, parseInt(e.target.value) || 1),
+                      );
                       handleRowsChange(newRows);
                     }}
                   />
@@ -307,7 +324,11 @@ export function GridLayoutSettings() {
 
               <CellCountInfo>
                 <span>
-                  Grid: <strong>{columns} × {rows}</strong> = {totalCells} cells
+                  Grid:{' '}
+                  <strong>
+                    {columns} × {rows}
+                  </strong>{' '}
+                  = {totalCells} cells
                 </span>
               </CellCountInfo>
             </ControlGroup>
@@ -323,7 +344,7 @@ export function GridLayoutSettings() {
                     onChange={(e) =>
                       setProp(
                         (props: Record<string, unknown>) =>
-                          (props.gap = parseInt(e.target.value) || 0)
+                          (props.gap = parseInt(e.target.value) || 0),
                       )
                     }
                   />
@@ -336,7 +357,7 @@ export function GridLayoutSettings() {
                     onChange={(e) =>
                       setProp(
                         (props: Record<string, unknown>) =>
-                          (props.minHeight = e.target.value)
+                          (props.minHeight = e.target.value),
                       )
                     }
                     placeholder="e.g., 150px"
@@ -352,7 +373,7 @@ export function GridLayoutSettings() {
                     onChange={(e) =>
                       setProp(
                         (props: Record<string, unknown>) =>
-                          (props.width = e.target.value)
+                          (props.width = e.target.value),
                       )
                     }
                     placeholder="e.g., 100%"

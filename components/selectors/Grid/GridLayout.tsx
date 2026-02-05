@@ -119,21 +119,21 @@ export function GridLayout(props: GridLayoutProps) {
   // Max cells we support (4x4 = 16)
   const MAX_CELLS = 16;
   const totalCells = columns * rows;
-  
+
   // Generate all possible cells up to MAX - they persist across re-renders
   // We only display the ones within the current grid dimensions
   const cells = [];
   for (let i = 0; i < MAX_CELLS; i++) {
     const isVisible = i < totalCells;
     cells.push(
-      <Element 
-        key={`cell_${i}`} 
-        id={`cell_${i}`} 
-        canvas 
-        is={GridCell} 
+      <Element
+        key={`cell_${i}`}
+        id={`cell_${i}`}
+        canvas
+        is={GridCell}
         cellIndex={i + 1}
         isVisible={isVisible}
-      />
+      />,
     );
   }
 
@@ -152,7 +152,11 @@ export function GridLayout(props: GridLayoutProps) {
       $background={backgroundColor}
       $isEditing={enabled}
     >
-      {enabled && <GridLabel>Grid {columns}×{rows}</GridLabel>}
+      {enabled && (
+        <GridLabel>
+          Grid {columns}×{rows}
+        </GridLabel>
+      )}
       {cells}
     </GridWrapper>
   );
@@ -183,7 +187,7 @@ GridLayout.craft = {
 interface GridCellProps {
   cellIndex?: number;
   isVisible?: boolean;
-  
+
   // Alignment
   verticalAlign?: 'flex-start' | 'center' | 'flex-end' | 'stretch';
   horizontalAlign?: 'flex-start' | 'center' | 'flex-end' | 'stretch';

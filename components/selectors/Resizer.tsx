@@ -223,7 +223,17 @@ export const Resizer = ({ propKey, children, ...props }: ResizerProps) => {
         'bottomRight',
       ].reduce((acc: Record<string, boolean>, key: string) => {
         // Disable horizontal resizing for root node to maintain 100% width responsiveness
-        if (isRootNode && ['left', 'right', 'topLeft', 'topRight', 'bottomLeft', 'bottomRight'].includes(key)) {
+        if (
+          isRootNode &&
+          [
+            'left',
+            'right',
+            'topLeft',
+            'topRight',
+            'bottomLeft',
+            'bottomRight',
+          ].includes(key)
+        ) {
           acc[key] = false;
         } else {
           acc[key] = active && inNodeContext;
