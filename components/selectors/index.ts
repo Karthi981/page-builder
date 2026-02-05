@@ -24,3 +24,7 @@ export * from './FormField';
 export * from './Contact';
 export * from './Heading';
 export * from './Resizer';
+export * from './Card';
+export * from './Carousel';
+export * from './HTMLBlock';
+export * from './Iframe';

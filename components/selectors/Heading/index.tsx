@@ -1,7 +1,7 @@
 'use client';
 
 import { useNode } from '@craftjs/core';
-import React, { useState } from 'react';
+import React from 'react';
 import { HeadingSettings } from './HeadingSettings';
 
 interface HeadingProps {
@@ -51,7 +51,11 @@ function getHeadingStyles(props: HeadingProps) {
 }
 
 export function Heading(props: HeadingProps) {
-  const { connectors: { connect, drag }, selected, actions } = useNode((node) => ({
+  const {
+    connectors: { connect, drag },
+    selected,
+    actions,
+  } = useNode((node) => ({
     selected: node.events.selected,
   }));
 
@@ -67,13 +71,15 @@ export function Heading(props: HeadingProps) {
   return React.createElement(
     HeadingTag,
     {
-      ref: (ref: HTMLElement | null) => { if (ref) connect(drag(ref)); },
+      ref: (ref: HTMLElement | null) => {
+        if (ref) connect(drag(ref));
+      },
       contentEditable: selected,
       onBlur: handleBlur,
       suppressContentEditableWarning: true,
       style: styles,
     },
-    props.text || 'Heading Text'
+    props.text || 'Heading Text',
   );
 }
 

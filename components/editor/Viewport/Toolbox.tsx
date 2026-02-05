@@ -24,6 +24,10 @@ import {
   Rows3,
   Box,
   Grid3x3,
+  CreditCard,
+  Image,
+  Code,
+  Globe,
 } from 'lucide-react';
 
 import {
@@ -39,7 +43,7 @@ import {
   Video,
 } from '../../selectors';
 import { Container } from '../../selectors/Container';
-import { Flexbox, Column, GridLayout, GridCell } from '../../selectors/Grid';
+import { Flexbox, Column, GridLayout } from '../../selectors/Grid';
 import { Section } from '../../selectors/Section';
 import { Heading } from '../../selectors/Heading';
 import { List as ListComponent } from '../../selectors/List';
@@ -52,6 +56,10 @@ import { Accordion } from '../../selectors/Accordion';
 import { Stats } from '../../selectors/Stats';
 import { Testimonials } from '../../selectors/Testimonials';
 import { Contact } from '../../selectors/Contact';
+import { Card } from '../../selectors/Card';
+import { Carousel } from '../../selectors/Carousel';
+import { HTMLBlock } from '../../selectors/HTMLBlock';
+import { Iframe } from '../../selectors/Iframe';
 
 const ToolboxDiv = styled.div<{ $enabled: boolean }>`
   transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
@@ -684,6 +692,96 @@ export const Toolbox = () => {
               <>
                 <Mail size={20} />
                 <span>Contact</span>
+              </>
+            }
+          />
+        </div>
+
+        {/* Card Component */}
+        <div
+          ref={(ref) => {
+            if (!ref) return;
+            create(ref, <Card />);
+          }}
+        >
+          <ToolboxItemWrapper
+            title="Card - Image, title, description and button with hover effects"
+            icon={
+              <>
+                <CreditCard size={20} />
+                <span>Card</span>
+              </>
+            }
+          />
+        </div>
+
+        {/* Image Carousel */}
+        <div
+          ref={(ref) => {
+            if (!ref) return;
+            create(ref, <Carousel type="image" />);
+          }}
+        >
+          <ToolboxItemWrapper
+            title="Image Carousel - Autoplay image slideshow"
+            icon={
+              <>
+                <Image size={20} />
+                <span>Image Carousel</span>
+              </>
+            }
+          />
+        </div>
+
+        {/* Card Carousel */}
+        <div
+          ref={(ref) => {
+            if (!ref) return;
+            create(ref, <Carousel type="card" />);
+          }}
+        >
+          <ToolboxItemWrapper
+            title="Card Carousel - Slideshow with cards"
+            icon={
+              <>
+                <LayoutGrid size={20} />
+                <span>Card Carousel</span>
+              </>
+            }
+          />
+        </div>
+
+        {/* HTML Block */}
+        <div
+          ref={(ref) => {
+            if (!ref) return;
+            create(ref, <HTMLBlock />);
+          }}
+        >
+          <ToolboxItemWrapper
+            title="HTML Block - Custom HTML and CSS"
+            icon={
+              <>
+                <Code size={20} />
+                <span>HTML</span>
+              </>
+            }
+          />
+        </div>
+
+        {/* Iframe */}
+        <div
+          ref={(ref) => {
+            if (!ref) return;
+            create(ref, <Iframe />);
+          }}
+        >
+          <ToolboxItemWrapper
+            title="Iframe - Embed external content"
+            icon={
+              <>
+                <Globe size={20} />
+                <span>Iframe</span>
               </>
             }
           />
